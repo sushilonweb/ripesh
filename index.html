@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday my LOVE 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PAGE 1 — PASSCODE LOCK
+       Passcode is set in config.js → PASSCODE variable
+  ============================================================ -->
+  <div class="page active" id="p-passcode">
+    <div class="passcode-wrap">
+
+      <!-- 📸 PHOTO: Replace "images/cover.jpg" with your photo of parina -->
+      <div class="polaroid-wrap">
+        <div class="bow">🎀</div>
+        <div class="polaroid">
+          <img src="images/cover.jpeg" alt="parina" class="pol-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="pol-placeholder">📸<br><span>Add cover.jpg</span></div>
+        </div>
+      </div>
+
+      <p class="passcode-label">Enter a passcode</p>
+      <p class="passcode-hint">hint: her birthday → <strong>3103</strong></p>
+
+      <div class="code-boxes" id="code-display">
+        <div class="code-box" id="cb0"></div>
+        <div class="code-box" id="cb1"></div>
+        <div class="code-box" id="cb2"></div>
+        <div class="code-box" id="cb3"></div>
+      </div>
+
+      <div class="numpad" id="numpad">
+        <button class="numkey" data-n="1">1</button>
+        <button class="numkey" data-n="2">2</button>
+        <button class="numkey" data-n="3">3</button>
+        <button class="numkey" data-n="4">4</button>
+        <button class="numkey" data-n="5">5</button>
+        <button class="numkey" data-n="6">6</button>
+        <button class="numkey" data-n="7">7</button>
+        <button class="numkey" data-n="8">8</button>
+        <button class="numkey" data-n="9">9</button>
+        <button class="numkey del-key" data-n="del">⌫</button>
+        <button class="numkey" data-n="0">0</button>
+        <button class="numkey" data-n="#">#</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 2 — ARE YOU READY?
+  ============================================================ -->
+  <div class="page" id="p-ready">
+    <div class="ready-wrap">
+      <h2 class="ready-title">Are you ready<br>for a surprise?</h2>
+      <div class="bear-anim">🐻</div>
+      <div class="btn-row">
+        <button class="btn-yes" onclick="goTo('p-photos')">YES</button>
+        <button class="btn-no"  onclick="goTo('p-dare')">NO</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 3 — HOW DARE YOU (shown when NO is clicked)
+  ============================================================ -->
+  <div class="page" id="p-dare">
+    <div class="dare-wrap">
+      <h2 class="dare-title">HOW DARE YOU!</h2>
+      <div class="dare-bear">🐰</div>
+      <button class="btn-try" onclick="goTo('p-ready')">TRY AGAIN</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 4 — PHOTO COLLAGE
+       Replace images/photo1.jpg, photo2.jpg, photo3.jpg
+       with your actual couple photos
+  ============================================================ -->
+  <div class="page" id="p-photos">
+    <div class="photos-wrap">
+      <div class="paint-overlay"></div>
+
+      <h2 class="photos-title">I MISS US</h2>
+
+      <div class="polaroids-row">
+
+        <!-- 📸 PHOTO 1 — Replace with your photo -->
+        <div class="pol-card" style="--rot: -8deg">
+          <img src="images/4.jpeg" alt="Memory 1" class="pol-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="pol-placeholder">📷<br><span>photo1.jpg</span></div>
+        </div>
+
+        <!-- 📸 PHOTO 2 — Replace with your photo -->
+        <div class="pol-card" style="--rot: 2deg; z-index:3">
+          <img src="images/3.jpeg" alt="Memory 2" class="pol-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="pol-placeholder">💑<br><span>photo2.jpg</span></div>
+        </div>
+
+        <!-- 📸 PHOTO 3 — Replace with your photo -->
+        <div class="pol-card" style="--rot: 6deg">
+          <img src="images/1.jpeg" alt="Memory 3" class="pol-img"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="pol-placeholder">🌟<br><span>photo3.jpg</span></div>
+        </div>
+
+      </div>
+
+      <h2 class="photos-sub">TOGETHER</h2>
+      <button class="btn-dark" onclick="goTo('p-gifts')">NEXT →</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 5 — GIFT BOXES (click to reveal messages)
+       Edit the gift messages in config.js → GIFTS array
+  ============================================================ -->
+  <div class="page" id="p-gifts">
+    <div class="gifts-wrap">
+      <h2 class="gifts-title">Gift for you 🎁</h2>
+      <div class="gifts-row" id="gifts-row">
+        <!-- gifts are generated by gifts.js from config.js -->
+      </div>
+      <p class="gifts-hint">click any gift to open</p>
+      <button class="btn-sky" onclick="goTo('p-cake')">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 6 — BIRTHDAY CAKE (blow the candles!)
+  ============================================================ -->
+  <div class="page" id="p-cake">
+    <div class="cake-wrap">
+      <h2 class="cake-title" id="cake-title">Make a wish ✨</h2>
+
+      <div class="cake-scene">
+        <div class="candles-row" id="candles-row">
+          <!-- 6 candles generated by JS -->
+        </div>
+        <svg class="cake-svg" viewBox="0 0 220 130">
+          <!-- Bottom tier -->
+          <rect x="10"  y="70" width="200" height="60" rx="10" fill="#b0e0f8"/>
+          <path d="M10 70 Q60 52 110 62 Q160 72 210 70 L210 80 Q160 82 110 72 Q60 62 10 80Z" fill="white"/>
+          <!-- Top tier -->
+          <rect x="40" y="32" width="140" height="44" rx="8" fill="#d0f0ff"/>
+          <path d="M40 32 Q80 18 110 28 Q140 38 180 32 L180 41 Q140 47 110 37 Q80 27 40 41Z" fill="white"/>
+          <!-- Decorations -->
+          <circle cx="60"  cy="88" r="5" fill="white" opacity="0.7"/>
+          <circle cx="110" cy="92" r="5" fill="white" opacity="0.7"/>
+          <circle cx="160" cy="88" r="5" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <button class="btn-blow" id="blow-btn" onclick="blowCandles()">BLOW 💨</button>
+      <p class="cake-wish" id="cake-wish">Happy Birthday, my sweet bby! 🎂💜</p>
+      <button class="btn-sky" style="margin-top:16px" onclick="goTo('p-letter')">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 7 — LOVE LETTER (tap envelope to open)
+       Edit the letter message in config.js → LETTER object
+  ============================================================ -->
+  <div class="page" id="p-letter">
+    <div class="letter-page-wrap">
+      <div class="stars-layer" id="stars-layer"></div>
+
+      <p class="letter-label">a letter for you 💌</p>
+
+      <div class="envelope-wrap" id="envelope" onclick="openLetter()">
+        <div class="env-body">
+          <div class="env-flap" id="env-flap"></div>
+          <div class="env-bottom"></div>
+          <div class="env-heart">❤️</div>
+        </div>
+      </div>
+
+      <p class="env-hint" id="env-hint">tap to open</p>
+      <button class="btn-purple" style="margin-top:20px" onclick="goTo('p-countdown')">Next →</button>
+
+      <!-- Letter popup modal — appears over everything -->
+      <div class="letter-overlay" id="letter-overlay" onclick="closeLetter(event)">
+        <div class="letter-card" id="letter-card">
+          <button class="letter-close" onclick="closeLetter()">✕</button>
+          <!-- letter content injected from app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PAGE 8 — COUNTDOWN TIMER + FINAL WISH
+  ============================================================ -->
+  <div class="page" id="p-countdown">
+    <div class="countdown-wrap">
+      <div class="confetti-layer" id="confetti-layer"></div>
+
+      <div class="cake-emoji">🎂</div>
+      <h2 class="cd-title">Happy Birthday, my love!</h2>
+      <p class="cd-sub">Baisakh 16 countdown</p>
+
+      <div class="cd-grid">
+        <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">mins</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">secs</span></div>
+      </div>
+
+      <p class="cd-poem" id="cd-poem">
+        May this year bring you endless joy,<br>
+        soft mornings and golden evenings,<br>
+        and everything your heart has ever wished for.
+      </p>
+
+      <button class="btn-pink" onclick="restart()">Start over 🔁</button>
+    </div>
+  </div>
+
+
+  <!-- JS files loaded last -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
